@@ -1,6 +1,6 @@
-# GDL的API函数列表
-* [C++/Aduino示例教程](#C++/Aduino示例教程)
-* [参考](#参考)
+# GDL API Function List
+* [C++/Aduino Example Tutorial](#C++/Aduino示例教程)
+* [References](#参考)
     * [begin](#begin)
     * [drawPixel](#drawPixel)
     * [fillScreen](#fillScreen)
