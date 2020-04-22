@@ -96,7 +96,6 @@ void DFRobot_GDL::begin()
 ```
 
 * **说明:** 初始化屏幕并给指定传输速率。
-* **参数:** 无
 * **返回值:** 无
 
 ## drawPixel	
@@ -149,11 +148,11 @@ void DFRobot_GDL::drawFastVLine(int16_t x, int16_t y, int16_t h, uint16_t color)
 void DFRobot_GDL::drawFastHLine(int16_t x, int16_t y, int16_t h, uint16_t color)
 ```
 
-* **说明:** 快速垂直划线函数；在`(x, y)`为起点，画一个长度为`h`的直线
+* **说明:** 快速水平划线函数；在`(x, y)`为起点，画一个长度为`h`的直线
 * **参数:**
     * `x`:水平线的起始点的x坐标位置。
     * `y`:水平线的起始点的y坐标位置。
-    * `h`:水平线的高度。 
+    * `h`:水平线的长度。 
 	* `color`:水平线的颜色，该颜色为RGB565格式。
 * **返回值:** 无
 
@@ -297,7 +296,7 @@ void DFRobot_GDL::fillTriangle(int16_t x0, int16_t y0, int16_t x1, int16_t y1,in
 void DFRobot_GDL::drawRoundRect(int16_t x0, int16_t y0, int16_t w, int16_t h,int16_t radius, uint16_t color)
 ```
 
-* **说明:**  从`x`/`y`位置（左上边缘）开始绘制一个空心的圆角矩形。盒子/框架有宽`w`和高`h`。框的某些部分可以在显示边界之外。边缘具有半径r,要求`w>=2*(r+1)`和`h>=2*(r+1)`。如果`w`或`h`小于`h>=2*(r+1)`，则函数自定义r。
+* **说明:**  从`x`/`y`位置（左上边缘）开始绘制一个空心的圆角矩形。盒子/框架有宽`w`和高`h`。框的某些部分可以在显示边界之外。边缘具有半径r,要求`w>=2*(r+1)`和`h>=2*(r+1)`。如果`w`或`h`小于`2*(r+1)`，则行为未定义
 * **参数:**
     * `x`:左上边缘的X位置。
     * `y`:左上边缘的Y位置。	
@@ -358,7 +357,7 @@ void DFRobot_GDL::drawBitmap(int16_t x, int16_t y, uint8_t *bitmap,int16_t w, in
 ```C++
 void DFRobot_GDL::drawXBitmap(int16_t x, int16_t y, const uint8_t bitmap[],int16_t w, int16_t h, uint16_t color)
 ```
-* **说明:** `drawXBitmap`绘制`progmemm`驻留的XBitMap文件`(*.xbm)`，从`GIMP`导出。从GIMP导出到*.xbm、重命名*.xbm到*.c并在编辑器中打开。C数组可以直接与此函数一起使用。该函数没有ram驻留版本;如果生成位图在RAM中，使用drawBitmap()定义的格式并调用它。在指定的`x`,`y`位置（位图的左上角）绘制一个单色位图。位图的某些部分可能不在显示边界之内。位图由数组指定`bitmap`或。`w`,`h`为位图的高度和宽度；`color`画16位5-6-5的单色图片颜色。
+* **说明:** `drawXBitmap`绘制`progmemm`保存的XBitMap文件`(*.xbm)`，从`GIMP`导出。从GIMP导出到*.xbm、重命名*.xbm到*.c并在编辑器中打开。C数组可以直接与此函数一起使用。该函数没有ram保存版本;如果生成位图在RAM中，使用drawBitmap()定义的格式并调用它。在指定的`x`,`y`位置（位图的左上角）绘制一个单色位图。位图的某些部分可能不在显示边界之内。位图由数组指定`bitmap`或。`w`,`h`为位图的高度和宽度；`color`画16位5-6-5的单色图片颜色。
 * **参数:**
     * `x`:X位置。
     * `y`:Y位置。
@@ -583,12 +582,12 @@ void setTextColor(uint16_t c, uint16_t bg)
 * **C原型:**
 
 ```C++
-void setTextWrap(uint16_t c)
+void setTextWrap(boolean w)
 ```
 
 * **说明:** `setTextColor`设置文本对于屏幕宽度是否太长自动换行(否则剪切）。
 * **参数:**
-    * `c`:`true`用于自动换行，`false`用于剪裁。
+    * `w`:`true`用于自动换行，`false`用于剪裁。
 
 * **返回值:** 无
 
@@ -843,13 +842,13 @@ eGestures_t getGestures()
 
 返回参数      |    描述
 -----------: | :-----------
-UPGLIDE      | 向上滑动
-DOWNGLIDE    | 向下滑动
-LEFTGLIDE    | 向左滑动
-RIGHTGLIDE   | 向右滑动   
-LONGPRESSDE  | 长按屏幕
-SINGLECLICK  | 单击屏幕
-DOUBLECLICK  | 双击屏幕
+DUPGLIDE      | 向上滑动
+DDOWNGLIDE    | 向下滑动
+DLEFTGLIDE    | 向左滑动
+DRIGHTGLIDE   | 向右滑动   
+DLONGPRESSDE  | 长按屏幕
+DSINGLECLICK  | 单击屏幕
+DDOUBLECLICK  | 双击屏幕
 NONE         | 没有手势
 
 ## creatKeyPad
@@ -936,7 +935,7 @@ sBar_t &creatBar()
     * **用法:**
 ```C++
 //触摸构造函数，构造触摸的对象
-DFRobot_Touch_GT911 touch(/*cs=*/TOUCH_CS);
+DFRobot_Touch_GT911 touch();
 ```
 
 * DFRobot_Touch_XPT20466
