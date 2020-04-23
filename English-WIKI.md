@@ -53,7 +53,7 @@
 * [Touch](#Touch)
 	
 	
-# C++/Aduino Example Tutorial
+# C++/Arduino Example Tutorial
 ```C++
     #include "DFRobot_GDL.h"
 
