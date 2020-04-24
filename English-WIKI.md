@@ -345,8 +345,7 @@ void DFRobot_GDL::drawBitmap(int16_t x, int16_t y, uint8_t *bitmap,int16_t w, in
 void DFRobot_GDL::drawBitmap(int16_t x, int16_t y, uint8_t *bitmap,int16_t w, int16_t h, uint16_t color, uint16_t bg)
 ```
 
-* **Description:** `drawBitmap` overload multiple functions. Draw a monochrome bitmap at the specified `x`, `y` position. Some parts of the bitmap may not be displayed within the boundary.
-`bitmap`: bitmap array or pointer to the start of the bitmap. `w` and ` h` are the height and width of the bitmap; `color` 16-bit 5-6-5 to draw pixels with, and` bg` 16-bit 5-6-5 color to draw background with.
+* **Description:** `drawBitmap` overload multiple functions. Draw a monochrome bitmap at the specified `x`, `y` position. Some parts of the bitmap may not be displayed within the boundary.`bitmap`: bitmap array or pointer to the start of the bitmap. `w` and ` h` are the height and width of the bitmap; `color` 16-bit 5-6-5 to draw pixels with, and` bg` 16-bit 5-6-5 color to draw background with.
 * **Parameter:**
     * `x`: X position
     * `y`: Y position
