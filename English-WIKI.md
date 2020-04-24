@@ -346,8 +346,7 @@ void DFRobot_GDL::drawBitmap(int16_t x, int16_t y, uint8_t *bitmap,int16_t w, in
 ```
 
 * **Description:** `drawBitmap` overload multiple functions. Draw a monochrome bitmap at the specified `x`, `y` position. Some parts of the bitmap may not be displayed within the boundary.
-The `bitmap` is a bitmap specified by an array or pointed to the beginning pointer of the bitmap. `w` and ` h` are the height and width of the bitmap; `color` 16-bit 5-6-5 color to draw pixels with, and` bg` 16-bit 5-6-5 color to draw 
-background with.
+`bitmap`: bitmap array or pointer to the start of the bitmap. `w` and ` h` are the height and width of the bitmap; `color` 16-bit 5-6-5 to draw pixels with, and` bg` 16-bit 5-6-5 color to draw background with.
 * **Parameter:**
     * `x`: X position
     * `y`: Y position
@@ -366,14 +365,15 @@ background with.
 void DFRobot_GDL::drawXBitmap(int16_t x, int16_t y, const uint8_t bitmap[],int16_t w, int16_t h, uint16_t color)
 ```
 * **Description:** `drawXBitmap` draw PROGMEM-resident XBitMap Files (*.xbm), exported from GIMP. Usage: Export from GIMP to *.xbm, rename *.xbm to *.c and open in the editor. C Array can be directly used with this function. There is no RAM-resident version of this function; if generating bitmaps in RAM, use the format defined by drawBitmap() and call that instead.
-Draw a monochrome bitmap at the specified `x`,` y` position (top left corner of the bitmap). Some parts of the bitmap may not be displayed within the display boundary. The bitmap is specified by an array of `bitmap` or. `w`,` h` are the height and width of the bitmap; `color` draws the color of the 16-bit 5-6-5 monochrome image.
+Draw a monochrome bitmap at the specified `x`,` y` position (top left corner of the bitmap). Some parts of the bitmap may not be displayed within the display boundary. 
+`bitmap`: bitmap array. `w`,` h` are the height and width of the bitmap; `color` 16-bit 5-6-5 to draw monochrome image with.
 * **Parameter:**
     * `x`: X position
     * `y`: Y position
-    * `bitmap`: array of bitmap
+    * `bitmap`: bitmap array
     * `w`: the width of the bitmap
     * `h`: the height of the bitmap
-    * `color`: draw 16-bit 5-6-5 monochrome picture color
+    * `color`: 16-bit 5-6-5 to draw monochrome image with
 * **Return value:** none
 
 
@@ -389,19 +389,19 @@ void DFRobot_GDL::drawGrayscaleBitmap(int16_t x, int16_t y,const uint8_t bitmap[
 
 void DFRobot_GDL::drawGrayscaleBitmap(int16_t x, int16_t y,uint8_t *bitmap, uint8_t *mask, int16_t w, int16_t h)
 ```
-* **Explanation:** `drawGrayscaleBitmap` overloads multiple functions, it aims to draw a progmemeresident 8-bit image (grayscale) at the specified position (x, y).
-Especially suitable for 8-bit display devices, such as IS31FL3731; no subtractive color / expansion. Draw an 8-bit bitmap at the specified `x`,` y` position (upper left corner of the bitmap). Some parts of the bitmap may not be within the display boundary. The bitmap is specified by the array as `bitmap` or a pointer to the start of the bitmap;` mask` is a byte array with a masked bitmap. `w`,` h` are the height and width of the bitmap.
+* **Description:** `drawGrayscaleBitmap` overload multiple functions. It aims to draw a progmemeresident 8-bit image (grayscale) at the specified position (x, y). Especially for 8-bit display devices, such as IS31FL3731; no color reduction/expansion is performed. 
+Draw an 8-bit bitmap at the specified `x`,` y` position (top left corner of the bitmap). Some parts of the bitmap may not be displayed within the display boundary. `bitmap`: bitmap array or a pointer to the start of the bitmap;` mask`:  byte array with mask bitmap. `w` and` h` are the height and width of the bitmap.
 * **Parameter:**
-    * `x`:X position。
-    * `y`:Y position。
-    * `bitmap`:grayscale bitmap array or pointer to the start of grayscale bitmap。
-    * `mask`:byte array with masked bitmap。
-    * `w`:the width of the bitmap。
-    * `h`:the height of the bitmap。
-* **Return value:** None
+    * `x`: X position
+    * `y`: Y position
+    * `bitmap`: grayscale bitmap array or pointer to the start of grayscale bitmap
+    * `mask`: byte array with mask bitmap
+    * `w`: the width of the bitmap
+    * `h`: the height of the bitmap
+* **Return Value:** none
 
 ## drawRGBBitmap
-* **C++/Arduino prototype:**
+* **C++/Arduino Prototype:**
 
 ```C++
 void DFRobot_GDL::drawRGBBitmap(int16_t x, int16_t y, const uint16_t bitmap[],int16_t w, int16_t h)
@@ -412,41 +412,41 @@ void DFRobot_GDL::drawRGBBitmap(int16_t x, int16_t y,const uint16_t bitmap[], co
 
 void DFRobot_GDL::drawRGBBitmap(int16_t x, int16_t y,uint16_t *bitmap, uint8_t *mask, int16_t w, int16_t h)
 ```
-* **Explanation:** `drawRGBBitmap` has multiple functions overloaded. Draw a 16-bit image (RGB 5/6/5) where the ram resides at the specified `x`,` y` position (upper left corner of the bitmap); used for 16-bit display device; no color restoration is performed. Some parts of the bitmap may not be within the display boundary. 
-The bitmap is specified by the array as `bitmap` or a pointer to the start of the bitmap;` mask` is a byte array with a masked bitmap. `w`,` h` are the height and width of the bitmap.
+* **Description:** `drawRGBBitmap` overload multiple functions. Draw a RAM-resident 16-bit image (RGB 5/6/5) at the specified (x,y) position (top left corner of the bitmap); For 16-bit display devices; no color reduction performed. Some parts of the bitmap may not be displayed within the display boundary. 
+`bitmap`: or a pointer to the start of the bitmap;`mask`: byte array with mask bitmap. `w` and ` h` are the height and width of the bitmap.
 * **Parameter:**
-    * `x`:X position。
-    * `y`:Y position。
-    * `bitmap`:bitmap array or pointer to the start of the bitmap.。
-    * `mask`:it is a byte array with a mask bitmap。
-    * `w`:the width of the bitma。
-    * `h`:the height of the bitmap。
-* **Return value:** None
+    * `x`: X position
+    * `y`: Y position
+    * `bitmap`: bitmap array or pointer to the start of the bitmap.
+    * `mask`: byte array with mask bitmap
+    * `w`: the width of the bitmap
+    * `h`: the height of the bitmap
+* **Return Value:** none
 
 
 ## drawChar
-* **C++/Arduino prototype:**
+* **C++/Arduino Prototype:**
 
 ```C++
 void DFRobot_GDL::drawChar(int16_t x, int16_t y, unsigned char c, uint16_t color,uint16_t bg, uint8_t size)
 
 void DFRobot_GDL::drawChar(int16_t x, int16_t y, unsigned char c, uint16_t color,uint16_t bg, uint8_t size_x,uint8_t size_y)
 ```
-* **Explanation:** `drawChar` is designed to draw a character, it is also overloaded. Draw the character at the specified `x`,` y` position (the upper left corner of the character). 
-`size` is to set the font magnification level. `size_z` and` size_y` are designed to customize the enlargement level of the font's length and width.
+* **Description:** `drawChar` draw a single character, overloaded. Draw the character at the specified `x`,` y` position (top left corner of the character). 
+`size`: set the font magnification level. `size_z` and` size_y`: customize the enlargement level of the font's length and width.
 * **Parameter:**
-    * `x`:X position。
-    * `y`:Y position。
-    * `c`:8-bit character index character (similar to ascii)。
-    * `color`:draw the character color of 16-bit 5-6-5
-    * `bg`:Draw a 16-bit background color of 5-6-5。
-    * `size`:font enlargement level (level 1-6), 1 is the" original "size.
-    * `size_z`:The font magnification level is on the x-axis (level 1-6), 1 is the" original "size.
-    * `size_y`:the font magnification level is on the y-axis (level 1-6), 1 is the" original "size.
-* **Return value:** None
+    * `x`: X position
+    * `y`: Y position
+    * `c`: the 8-bit font-indexed character (likely ascii)
+    * `color`: 16-bit 5-6-5 Color to draw chraracter with
+    * `bg`: 16-bit 5-6-5 Color to fill background with
+    * `size`: font magnification level (1-6), 1 is the" original "size.
+    * `size_z`: font magnification level in x-axis (1-6), 1 is the" original "size.
+    * `size_y`: the font magnification level in y-axis (1-6), 1 is the" original "size.
+* **Return Value:** none
 
 ## getTextBounds
-* **C++/Arduino prototype:**
+* **C++/Arduino Prototype:**
 
 ```C++
 void DFRobot_GDL::getTextBounds(const char *string, int16_t x, int16_t y,int16_t *x1, int16_t *y1, uint16_t *w, uint16_t *h)
@@ -456,28 +456,28 @@ void DFRobot_GDL::getTextBounds(const __FlashStringHelper *s, int16_t x, int16_t
 void DFRobot_GDL::getTextBounds(const String &str, int16_t x, int16_t y,int16_t *x1, int16_t *y1, uint16_t *w, uint16_t *h)
 ```
 
-* **Explanation:** The help program `getTextBounds` is used to determine the size of the string with the current font / size. Pass the string and cursor position, return the UL angle and W, H. It has also been reloaded.
+* **Description:**`getTextBounds` help to determine size of a string with current font/size. Pass string and a cursor position, returns UL corner and W,H. Overloaded.
 * **Parameter:**
-    * `string`:ascii string to be measured.
-    * `s`:flash ascii string to be measured.
-    * `str`:measure ascii strings (as arduino string () class).。
-    * `x`:Current cursor X.
-    * `y`:current cursor y.
-    * `x1`:boundary X coordinate, set by function.
-    * `y1`:boundary y coordinate, set by function.
-    * `w`:border width, set by function.
-    * `h`:border height, set by function
-* **Return value:** None
+    * `string`: the ascii string to measure
+    * `s`: the flash ascii string to measure
+    * `str`: measure ascii string(as arduino string () class).
+    * `x`: current cursor X.
+    * `y`: current cursor y.
+    * `x1`: boundary X coordinate, set by function
+    * `y1`: boundary y coordinate, set by function
+    * `w`: boundary width, set by function
+    * `h`: boundary height, set by function
+* **Return Value:** none
 
 ## getRotation
-* **C prototype:**
+* **C Prototype:**
 
 ```C++
 uint8_t getRotation(void)
 ```
 
-* **Explanation:** `getRotation` gets the rotation setting of the display. Used to determine the current display direction, 0 to 3 corresponds to 4 basic rotations.
-* **Parameter:** None
+* **Description:** `getRotation` get rotation setting for the display. Used to determine the current display direction, 0~3 corresponds to 4 basic rotations.
+* **Parameter:** none
 * **Return value:** 0-3; corresponds to 4 basic rotations.
 
 Parameter  | Description
@@ -488,30 +488,30 @@ Parameter  | Description
 3          | Rotate 270 degrees clockwise
 
 ## getCursorX
-* **C prototype:**
+* **C Prototype:**
 
 ```C++
 int16_t getCursorX(void)
 ```
 
-* **Description:** `getCursorX` gets the position of the text cursor X.
-* **Parameter:** None
-* **Return value:** The position of the text cursor X.
+* **Description:** `getCursorX` get text cursor X location.
+* **Parameter:** none
+* **Return value:** X coordinate in pixels.
 
 ## getCursorY
-* **C prototype:**
+* **C Prototype:**
 
 ```C++
 int16_t getCursorY(void)
 ```
 
-* **Explanation:** `getCursorY`获取文本光标Y的位置。
-* **Parameter:** None
-* **Return value:** The position of the text cursor Y.
+* **Description:** `getCursorY` get text cursor Y location
+* **Parameter:** none
+* **Return Value:** Y coordinate in pixels
 
 
 ## setTextSize
-* **C++/Arduino原型:**
+* **C++/Arduino Prototype:**
 
 ```C++
 void DFRobot_GDL::setTextSize(uint8_t s)
@@ -519,28 +519,28 @@ void DFRobot_GDL::setTextSize(uint8_t s)
 void DFRobot_GDL::setTextSize(uint8_t sx, uint8_t sy)
 ```
 
-* **Explanation:** `setTextSize` is used to set the" zoom in "size of text. `size` is to set the font magnification level; the length and width are set by the function. `sx` and` sy` are designed to customize the enlargement level of the font's length and width.
+* **Description:** `setTextSize` Set text 'magnification' size. The length and width are set by the function. `sx` and` sy` are designed to customize the enlargement level of the font's length and width.
 * **Parameter:**
-    * `s`:the desired text size. 1 is the default 6x8, 2 is 12x16, 3 is 18x24, and so on.
-    * `sx`:The width of the text required for sx is enlarged horizontally on the x-axis. 1 is the default.
-    * `sy`:sx required text width magnification horizontally on the y-axis. 1 is the default.
-* **Return value:** None
+    * `s`: desired text size. 1 is the default 6x8, 2 is 12x16, 3 is 18x24, and so on
+    * `sx`: desired text width magnification level in X-axis. 1 is default
+    * `sy`: desired text width magnification level in Y-axis. 1 is default
+* **Return Value:** none
    
 ## setFont
-* **C++/Arduino prototype:**
+* **C++/Arduino Prototype:**
 
 ```C++
 void DFRobot_GDL::setFont(const GFXfont *f = NULL)
 ```
 
-* **Description:** `setFont` is intended to set the font display when printing (), which can be customized or default. `size` is to set the font magnification level; the length and width are set by the function. `sx` and` sy` are designed to customize the enlargement level of the font's length and width.
+* **Description:** `setFont` set the font display when printing (), which can be customized or default. `size`: set the font magnification level; the length and width are set by the function. `sx` and `sy` are designed to customize the enlargement level of the font's length and width.
 * **Parameter:**
-    * `f`:pointer to the font structure, pointing to GFXfont or gdl_Font_t.
+    * `f`: pointer to the font structure, pointing to GFXfont or gdl_Font_t.
 
-* **Return value:** None
+* **Return Value:** none
 
 ## setRotation
-* **C++/Arduino prototype:**
+* **C++/Arduino Prototype:**
 
 ```C++
 void DFRobot_GDL::setRotation(uint8_t r)
@@ -548,7 +548,7 @@ void DFRobot_GDL::setRotation(uint8_t r)
 
 * **Description:** Set the rotation direction, `r` is valid for 0,1,2,3.
 * **Parameter:**
-    * `r`:The rotation direction of the font. <br>
+    * `r`: the rotation direction of the font. <br>
 
 Parameter | Description 
 --------:| :-----------
@@ -557,24 +557,24 @@ Parameter | Description
 2        | Rotate 180 degrees clockwise
 3        | Rotate 270 degrees clockwise
 
-* **Return value:** None
+* **Return Value:** none
 
 ## setCursor
-* **C prototype:**
+* **C Prototype:**
 
 ```C++
 void setCursor(int16_t x, int16_t y)
 ```
 
-* **Explanation:** `setCursor` sets the cursor position.
+* **Description:** `setCursor` set the cursor position.
 * **Parameter:**
-    * `x`:X coordinate (pixels).
-    * `y`:Y coordinate (pixels).
+    * `x`: X coordinate (in pixel)
+    * `y`: Y coordinate (in pixel)
 
-* **Return value:** None
+* **Return Value:** none
 
 ## setTextColor
-* **C prototype:**
+* **C Prototype:**
 
 ```C++
 void setTextColor(uint16_t c)
@@ -582,60 +582,60 @@ void setTextColor(uint16_t c)
 void setTextColor(uint16_t c, uint16_t bg)
 ```
 
-* **Explanation:** `setTextColor` sets the text font color and transparent background or sets the text font color to customize the background color. For a "transparent" background, the background and foreground are set to the same color instead of using separate logos.
+* **Explanation:** `setTextColor` set the text font color and transparent background or set the text font color and customize the background color. For a "transparent" background, the background and foreground are set to same color instead of using a separate flag.
 * **Parameter:**
-    * `c`:Set 16-bit 5-6-5 color to draw text.
-    * `bg`:Set 16-bit 5-6-5 color to draw background / fill.
+    * `c`: 16-bit 5-6-5 color to draw text with
+    * `bg`: 16-bit 5-6-5 color to draw background/fill with
 
-* **Return value:** None
+* **Return Value:** none
 
 ## setTextWrap
-* **C prototype:**
+* **C Prototype:**
 
 ```C++
 void setTextWrap(uint16_t c)
 ```
 
-* **Explanation:** `setTextColor` sets whether the text is too long for the screen width to automatically wrap (otherwise cut).
+* **Description:** `setTextColor` set whether text that is too long for the screen width should automatically wrap around to the next line (else clip right).
 * **Parameter:**
-    * `c`: `true` is used for word wrapping, and `false` is used for cropping.
+    * `c`: `true` for wrapping, and `false` for clipping.
 
-* **Return value:** None
+* **Return Value:** none
 
 ## width
-* **C prototype:**
+* **C Prototype:**
 
 ```C++
 int16_t width(void)
 ```
 
-* **Explanation:** `width` gets the display width, taking into account the current rotation.
-* **Parameter:** None
-* **Return value:** Width (in pixels).
+* **Description:** `width` get the display width, taking into account the current rotation.
+* **Parameter:** none
+* **Return Value:** Width (in pixel).
 
 ## hight
-* **C prototype:**
+* **C Prototype:**
 
 ```C++
 int16_t hight(void)
 ```
 
-* **Explanation:** `hight` gets the display length, taking into account the current rotation.
-* **Parameter:** None
-* **Return value:** Length (in pixels).
+* **Description:** `hight` get the display length, taking into account the current rotation.
+* **Parameter:** none
+* **Return Value:** Length (in pixel).
 
 ## cp437
-* **C prototype:**
+* **C Prototype:**
 
 ```C++
 void cp437(boolean x=true)
 ```
 
-* **Explanation:** `setTextColor` enables (or disables) the code page 437 compatible character set. There is a longest error in glcdfont.c-1 character (# 176, 'light shade' block) is missing-this removes the index of each character behind it. But many codes are character indexes written with error codes. By default, the library uses the "wrong" behavior of the original file and the old sketches still work. Use 'true' to use the correct CP437 character value in your code.
+* **Description:** `setTextColor` enable (or disable) the code page 437-compatible character set. There was an error in glcdfont.c for the longest time – one character (#176, the 'light shade' block) was missing – this threw off the index of every character that followed it. But a ton of code has been written with the erroneous character indices. By default, the library uses the original 'wrong' behavior and old sketches will still work. Pass 'true' to this function to use correct CP437 character values in your code.
 * **Parameter:**
     * `c`:true = enable (new behavior), false = disable (old behavior).
 
-* **Return value:** None
+* **Return Value:** none
 
 # UI
 # C ++ / Aduino example tutorial
@@ -665,9 +665,9 @@ void cp437(boolean x=true)
 #define TOUCH_CS 5
 #endif
 
-// Touch constructor to construct the touched object
+// Touch constructor, construct the touched object
 DFRobot_Touch_XPT2046 touch (/* cs = */ TOUCH_CS);
-// Screen constructor, the object that constructs the screen
+// Screen constructor, contruct the screen object
 DFRobot_ILI9341_240x320_HW_SPI screen (/* dc = */ TFT_DC, /* cs = */ TFT_CS, /* rst = */ TFT_RST);
 
 /**
@@ -680,24 +680,24 @@ DFRobot_UI ui (& screen, & touch);
 uint8_t value1 = 0;
 uint8_t value2 = 0;
 uint8_t value3 = 0;
-// Callback function of progress bar bar1
+// Callback function of progress bar1
 void barCallback1 (DFRobot_UI :: sBar_t & obj) {
-    // Automatically make the progress bar value +1 every time;
+    // Automatically make the progress bar value plus 1 every time;
    delay (50);
     obj.setValue (value1);
 if (value1 <100) value1 ++;
 }
-// Callback function of progress bar bar2
+// Callback function of progress bar2
 void barCallback2 (DFRobot_UI :: sBar_t & obj) {
-    // Automatically make the progress bar value +1 every time;
+    // Automatically make the progress bar value plus 1 every time;
     delay (50);
     obj.setValue (value2);
 if (value2 <100) value2 ++;
 The
 }
-// The callback function of the progress bar bar3
+// The callback function of the progress bar3
 void barCallback3 (DFRobot_UI :: sBar_t & obj) {
-    // Automatically make the progress bar value +1 every time;
+    // Automatically make the progress bar value plus 1 every time;
     delay (50);
     obj.setValue (value3);
 if (value3 <100) value3 ++;
@@ -706,7 +706,7 @@ void setup ()
 {
   
   Serial.begin (9600);
-  // ui initialization
+  // Initialize UI 
   ui.begin ();
   ui.setTheme (DFRobot_UI :: MODERN);
 
@@ -741,73 +741,73 @@ void loop ()
   ui.refresh ();
 }
 ```
-* **Explanation:** 
+* **Description:** 
     * `DFRobot_UI ui(&screen, &touch)`UI constructor can pass in screen and touch objects.
     * `DFRobot_UI ui(&screen, NULL)`UI constructor can only pass in screen objects, other objects are empty.
 
 
 ## begin 
-* **C++ prototype:**
+* **C++ Prototype:**
 
 ```C++
 void DFRobot_UI::begin()
 ```
 
 * **Explanation:** The `begin` initialization function initializes the parameters used by the UI.
-* **Parameter:** None。
-* **Return value:** None。
+* **Parameter:** none
+* **Return Value:** none
 
 ## setTheme
-* **C++ prototype:**
+* **C++ Prototype:**
 
 ```C++
 void DFRobot_UI::setTheme(eTheme_t the)
 ```
 
-* **Explanation:** `setTheme` sets the UI theme function and initializes the parameters used by the UI. `the` is eTheme_t type data and contains two themes.
+* **Description:** `setTheme` set the UI theme function and initialize the parameters used by the UI. `the` is eTheme_t type data and contains two themes.
 * **Parameter:** 
-    * `the`:CLASSIC is a classic theme, MODERN is a popular theme.
-* **Return value:** None
+    * `the`: CLASSIC is a classic theme, MODERN is a popular theme.
+* **Return Value:** none
 
 ## setGestureArea
-* **C++ prototype:**
+* **C++ Prototype:**
 
 ```C++
 void DFRobot_UI::setGestureArea(uint16_t x,uint16_t y,uint16_t width,uint16_t height)
 ```
 
-* **Explanation:** `setGestureArea` sets the gesture recognition area for touch.
+* **Description:** `setGestureArea` set the touch gesture recognition area.
 * **Parameter:** 
-    * `x`:the x coordinate of the start position of the recognition area.
-    * `x`:the y coordinate of the start position of the recognition area.
+    * `x`: the x coordinate of the start position of the recognition area.
+    * `x`: the y coordinate of the start position of the recognition area.
     * `width`: the width of the recognition area.
-    * `height`:the height of the recognition area.
-* **Return value:** None
+    * `height`: the height of the recognition area.
+* **Return Value:** none
 
 ## draw
-* **C++ prototype:**
+* **C++ Prototype:**
 
 ```C++
 void DFRobot_UI::draw(sObject_t *obj,uint16_t posx = 0,uint16_t posy = 0,uint16_t width = 0,uint16_t height = 0)
 ```
 
-* **Explanation:** Drawing control.
+* **Description:** draw control.
 * **Parameter:** 
-    * `obj`:control object
+    * `obj`: control object
     * `posx`: the x coordinate of the control
     * `posy`: the y coordinate of the control
     * `width`: the width of the control
     * `height`: the height of the control
-* **Return value:** None
+* **Return Value:** none
 
 ## drawString
-* **C++ prototype:**
+* **C++ Prototype:**
 
 ```C++
 void DFRobot_UI::drawString(int16_t x, int16_t y, char  *c, uint16_t color, uint16_t bg, uint8_t size, boolean mode)
 ```
 
-* **Explanation:** draw string. Start drawing the string `c` at (` x, y`).
+* **Description:** draw string. Start drawing the string `c` at (` x, y`).
 * **Parameter:** 
     * `x`: the x coordinate of the string to be drawn on the screen
     * `y`: the x coordinate of the string to be drawn on the screen
@@ -815,41 +815,41 @@ void DFRobot_UI::drawString(int16_t x, int16_t y, char  *c, uint16_t color, uint
     * `color`: font color
     * `bg`: font background color
     * `size`: font size
-    * `mode`:font display mode. `0`: normal display;` 1`: color inversion
-* **Return value:** None
+    * `mode`: font display mode. `0`: normal display;` 1`: color inversion
+* **Return Value:** none
 
 ## refresh
-* **C++ prototype:**
+* **C++ Prototype:**
 
 ```C++
 void DFRobot_UI::refresh()
 ```
 
-* **Explanation:** `refresh` refreshes the screen.
-* **Parameter:** None
-* **Return value:** None
+* **Description:** `refresh` refresh the screen.
+* **Parameter:** none
+* **Return Value:** none
 
 ## endInput
-* **C++ prototype:**
+* **C++ Prototype:**
 
 ```C++
 void DFRobot_UI::endInput()
 ```
 
-* **Explanation:** `endInput` makes the text box stop input.
-* **Parameter:** None
-* **Return value:** None
+* **Description:** `endInput` make the text box stop inputting.
+* **Parameter:** none
+* **Return Value:** none
 
 ## getGestureArea
-* **C prototype:**
+* **C Prototype:**
 
 ```C++
 eGestures_t getGestures()
 ```
 
 * **Explanation:** `getGestureArea` gets gestures.
-* **Parameter:** None
-* **Return value:** `eGestures_t` type data represents different gestures.
+* **Parameter:** none
+* **Return Value:** `eGestures_t` type data represents different gestures.
 
 Return parameter | Description
 -----------: | :-----------
@@ -859,100 +859,100 @@ DLEFTGLIDE   | swipe left
 DRIGHTGLIDE  | swipe right
 DLONGPRESSDE | Long press on the screen
 DSINGLECLICK | Click on the screen
-DDOUBLECLICK | Double tap the screen
+DDOUBLECLICK | Double click the screen
 NONE         | No gesture
 
 ## creatKeyPad
-* **C prototype:**
+* **C Prototype:**
 
 ```C++
 sKeyPad_t &creatKeyPad()
 ```
 
 * **Explanation:** `creatKeyPad` creates a numeric keyboard on the screen.
-* **Parameter:** None
-* **Return value:** The address of the numeric keyboard object.
+* **Parameter:** none
+* **Return Value:** the address of the numeric keyboard object.
 
 ## creatButton
-* **C prototype:**
+* **C Prototype:**
 
 ```C++
 sButton_t &creatButton()
 ```
 
-* **Explanation:** `creatButton` creates a button control on the screen.
-* **Parameter:** None
-* **Return value:** The address of the button object.
+* **Description:** `creatButton` creates a button control on the screen.
+* **Parameter:** none
+* **Return Value:** the address of the button object.
 
 ## creatText
-* **C prototype:**
+* **C Prototype:**
 
 ```C++
 sTextBox_t &creatText()
 ```
 
-* **Explanation:** `creatText` creates a text box control on the screen.
-* **Parameter:** None
-* **Return value:** The address of the text box object.
+* **Description:** `creatText` create a text box control on the screen.
+* **Parameter:** none
+* **Return Value:** the address of the text box object.
 
 ## creatSlider
-* **C prototype:**
+* **C Prototype:**
 
 ```C++
 sSlider_t &creatSlider()
 ```
 
-* **Explanation:** `creatSlider` creates a slider control on the screen.
-* **Parameter:** None
-* **Return value:** The address of the slider object.。
+* **Description:** `creatSlider` creates a slider control on the screen.
+* **Parameter:** none
+* **Return Value:** the address of the slider object.
 
 ## creatSwitch
-* **C prototype:**
+* **C Prototype:**
 
 ```C++
 sSwitch_t &creatSwitch()
 ```
 
-* **Explanation:** `creatSwitch` creates a switch control on the screen.
-* **Parameter:** None
-* **Return value:** The address of the switch object.。
+* **Description:** `creatSwitch` create a switch control on the screen.
+* **Parameter:** none
+* **Return Value:** the address of the switch object.
 
 ## creatTableview
-* **C prototype:**
+* **C Prototype:**
 
 ```C++
 sTableview_t &creatTableview()
 ```
 
-* **Explanation:** `creatTableview` creates a form view control on the screen.
-* **Parameter:** None
-* **Return value:** The address of the form view object.。
+* **Description:** `creatTableview` create a tableview control on the screen.
+* **Parameter:** none
+* **Return Value:** the address of the tableview object.
 
 ## creatBar
-* **C prototype:**
+* **C Prototype:**
 
 ```C++
 sBar_t &creatBar()
 ```
 
-* **Explanation:** `creatBar` creates a progress bar on the screen.
-* **Parameter:** None
-* **Return value:** The address of the progress bar object.
+* **Description:** `creatBar` create a progress bar on the screen.
+* **Parameter:** none
+* **Return Value:** the address of the progress bar object.
 
 # Touch
 ## Touch constructor
 * DFRobot_Touch_GT911
-    * **Explanation:** Constructor of touch chip GT911
+    * **Description:** constructor for touch chip GT911
     * **Usage:**
 ```C++
-// Touch constructor to construct the touched object
+// Touch constructor, construct the touch object
 DFRobot_Touch_GT911 touch(/*cs=*/TOUCH_CS);
 ```
 
 * DFRobot_Touch_XPT20466
-    * **Explanation:** Constructor of touch chip XPT2046
+    * **Explanation:** Constructor for touch chip XPT2046
     * **Usage:**
 ```C++
-// Touch constructor to construct the touched object
+// Touch constructor, construct the touch object
 DFRobot_Touch_XPT2046 touch(/*cs=*/TOUCH_CS);
 ```
