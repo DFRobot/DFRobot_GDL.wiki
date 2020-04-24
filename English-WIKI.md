@@ -138,7 +138,7 @@ void DFRobot_GDL::drawFastVLine(int16_t x, int16_t y, int16_t h, uint16_t color)
 * **Parameter:**
     * `x`: x-coordinate of the starting point of the vertical line
     * `y`: y-coordinate of the starting point of the vertical line 
-    * `h`: the heigth of the vertical line  
+    * `h`: the height of the vertical line  
 	* `color`: the color of the vertical line, RGB565 format 
 * **Return Value:** none
 
@@ -265,12 +265,12 @@ void DFRobot_GDL::drawTriangle(int16_t x0, int16_t y0, int16_t x1, int16_t y1,in
 
 * **Description:** draw a hollow triangle, 16-bit. `x0/y0`,`x1/y1`,`x2/y2` are the three vertexes of the triangle.
 * **Parameter:**
-    * `x0`:X0 vertex x-coordinate
-    * `y0`:y0 vertex y-coordinate	
-	* `x1`:X1 vertex x-coordinate
-	* `y1`:y1 vertex y-coordinate
-	* `x2`:X2 vertex x-coordinate
-	* `y2`:y2 vertex y-coordinate
+    * `x0`: X0 vertex x-coordinate
+    * `y0`: y0 vertex y-coordinate	
+	* `x1`: X1 vertex x-coordinate
+	* `y1`: y1 vertex y-coordinate
+	* `x2`: X2 vertex x-coordinate
+	* `y2`: y2 vertex y-coordinate
 	* `color`: triangle color, RGB565 format
 * **Return Value:** none
 
@@ -284,12 +284,12 @@ void DFRobot_GDL::fillTriangle(int16_t x0, int16_t y0, int16_t x1, int16_t y1,in
 
 * **Description:** draw a filled triangle, 16 bit. `x0/y0`,`x1/y1`,`x2/y2` are the three vertexes of the triangle.
 * **Parameter:**
-    * `x0`:X0 vertex x-coordinate
-    * `y0`:y0 vertex y-coordinate
-	* `x1`:X1 vertex x-coordinate
-	* `y1`:y1 vertex y-coordinate
-	* `x2`:X2 vertex x-coordinate
-	* `y2`:y2 vertex y-ccordinate
+    * `x0`: X0 vertex x-coordinate
+    * `y0`: y0 vertex y-coordinate
+	* `x1`: X1 vertex x-coordinate
+	* `y1`: y1 vertex y-coordinate
+	* `x2`: X2 vertex x-coordinate
+	* `y2`: y2 vertex y-ccordinate
 	* `color`: triangle color, RGB565
 * **Reture Value:** none
 
@@ -301,7 +301,7 @@ void DFRobot_GDL::drawRoundRect(int16_t x0, int16_t y0, int16_t w, int16_t h,int
 ```
 
 * **Description:**  draw a hollow round Rectangle at `x`/`y`（top-left）with width `w` and height `h`. Some parts of the frame can be displayed outside of the boundary.
-Corner round radius: r. Requirements: `w>=2*(r+1)` and `h>=2*(r+1)`. If `w` or `h` is smaller than `2*(r+1)`，则函数自定义r。
+Corner round radius: r. Requirements: `w>=2*(r+1)` and `h>=2*(r+1)`. If `w` or `h` is smaller than `2*(r+1)`, define the function r.
 * **Parameter:**
     * `x`: top left corner x coordinate
     * `y`: top left corner y coordinate
@@ -321,7 +321,7 @@ void DFRobot_GDL::fillRoundRect(int16_t x0, int16_t y0, int16_t w, int16_t h,int
 ```  
 
 * **Description:**  draw a filled round rectangle at `x`/`y` （top left） with width `w` and height `h`. Some parts of the frame can be dislayed outside of the boundary. 
-Corner round radius: r. Requirements: `w>=2*(r+1)` and `h>=2*(r+1)`. If `w` or `h` is smaller than `2*(r+1)`, 则函数自定义r。
+Corner round radius: r. Requirements: `w>=2*(r+1)` and `h>=2*(r+1)`. If `w` or `h` is smaller than `2*(r+1)`, define the function r.
 * **Parameter:**
     * `x`: top left corner x-coordinate
     * `y`: top left corner y-coordinate	
@@ -345,21 +345,18 @@ void DFRobot_GDL::drawBitmap(int16_t x, int16_t y, uint8_t *bitmap,int16_t w, in
 void DFRobot_GDL::drawBitmap(int16_t x, int16_t y, uint8_t *bitmap,int16_t w, int16_t h, uint16_t color, uint16_t bg)
 ```
 
-未翻译完成
-
-
-* **Description:** `drawBitmap` overload multiple functions. Draw a monochrome bitmap at the specified `x`,`y`position. Some parts of the bitmap may not be displayed within the boundary.
-The bitmap is specified by an array of `bitmap` or a pointer to the beginning of the bitmap. `w`,` h` are the height and width of the bitmap; `color` 
-draws 16-bit 5-6-5 monochrome picture color, and` bg` draws 16-bit 5-6-5 background color.
+* **Description:** `drawBitmap` overload multiple functions. Draw a monochrome bitmap at the specified `x`, `y` position. Some parts of the bitmap may not be displayed within the boundary.
+The `bitmap` is a bitmap specified by an array or pointed to the beginning pointer of the bitmap. `w` and ` h` are the height and width of the bitmap; `color` 16-bit 5-6-5 color to draw pixels with, and` bg` 16-bit 5-6-5 color to draw 
+background with.
 * **Parameter:**
-    * `x`:X position。
-    * `y`:Y position。
-    * `bitmap`:bitmap array or pointer to the start of the bitmap。
-    * `w`:the width of the bitmap。
-    * `h`:the height of the bitmap。
-    * `color`:Draw 16-bit 5-6-5 monochrome picture color。
-    * `bg`:Draw a 16-bit background color of 5-6-5。
-* **Return value:** None
+    * `x`: X position
+    * `y`: Y position
+    * `bitmap`: bitmap array or pointer to the start of the bitmap
+    * `w`: the width of the bitmap
+    * `h`: the height of the bitmap
+    * `color`: draw 16-bit 5-6-5 monochrome picture color
+    * `bg`: draw a 16-bit background color of 5-6-5
+* **Return value:** none
 
 
 ## drawXBitmap 
@@ -368,20 +365,20 @@ draws 16-bit 5-6-5 monochrome picture color, and` bg` draws 16-bit 5-6-5 backgro
 ```C++
 void DFRobot_GDL::drawXBitmap(int16_t x, int16_t y, const uint8_t bitmap[],int16_t w, int16_t h, uint16_t color)
 ```
-* **Description:** `drawXBitmap` draws the XBitMap file` (* .xbm) `where` progmemm` resides, which is exported from `GIMP` Export from GIMP to * .xbm, rename * .xbm to * .c and open it in the editor. 
-       C arrays can be used directly with this function. There is no ram-resident version of this function; if the generated bitmap is in RAM, use the format defined by drawBitmap () and call it. Draw a monochrome bitmap at the specified `x`,` y` position (upper left corner of the bitmap). Some parts of the bitmap may not be within the display boundary. The bitmap is specified by an array of `bitmap` or. `w`,` h` are the height and width of the bitmap; `color` draws the color of the 16-bit 5-6-5 monochrome image.
+* **Description:** `drawXBitmap` draw PROGMEM-resident XBitMap Files (*.xbm), exported from GIMP. Usage: Export from GIMP to *.xbm, rename *.xbm to *.c and open in the editor. C Array can be directly used with this function. There is no RAM-resident version of this function; if generating bitmaps in RAM, use the format defined by drawBitmap() and call that instead.
+Draw a monochrome bitmap at the specified `x`,` y` position (top left corner of the bitmap). Some parts of the bitmap may not be displayed within the display boundary. The bitmap is specified by an array of `bitmap` or. `w`,` h` are the height and width of the bitmap; `color` draws the color of the 16-bit 5-6-5 monochrome image.
 * **Parameter:**
-    * `x`:X position。
-    * `y`:Y position。
-    * `bitmap`:array of bitmaps。
-    * `w`:the width of the bitmap。
-    * `h`:the height of the bitmap。
-    * `color`:Draw 16-bit 5-6-5 monochrome picture color。
-* **Return value:** None
+    * `x`: X position
+    * `y`: Y position
+    * `bitmap`: array of bitmap
+    * `w`: the width of the bitmap
+    * `h`: the height of the bitmap
+    * `color`: draw 16-bit 5-6-5 monochrome picture color
+* **Return value:** none
 
 
 ## drawGrayscaleBitmap
-* **C++/Arduino原型:**
+* **C++/Arduino Prototype:**
     
 ```C++
 void DFRobot_GDL::drawGrayscaleBitmap(int16_t x, int16_t y, const uint8_t bitmap[],int16_t w, int16_t h)
